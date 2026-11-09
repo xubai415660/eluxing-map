@@ -1,0 +1,43 @@
+# Local credentials and private backups
+.env
+.env.*
+*.local.json
+config/build.local.json
+config/signing.local.json
+.local/
+**/*.jks
+**/*.keystore
+**/*.p12
+**/*.pfx
+**/*private*.pem
+**/credentials.json
+
+# Generated tools, SDK caches and build outputs
+tools/*
+!tools/DexCompileStubs.java
+!tools/ExtractHomeHero.swift
+!tools/RenderMapPin.java
+!tools/ui_check.py
+.build/
+compiled*/
+patched-*/
+decoded/build/
+decoded/original/
+dist/
+reports/
+analysis/
+original-smali/
+emulator-final/
+tests/**/build/
+tests/ui-build/
+**/*.apk
+**/*.apk.idsig
+**/*.aab
+**/__pycache__/
+**/*.pyc
+
+# Workstation settings and historical local reports
+.idea/
+*.iml
+.DS_Store
+/*报告.md

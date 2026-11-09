@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <bool name="abc_background_cache_hint_selector_material_dark">true</bool>
+    <bool name="abc_background_cache_hint_selector_material_light">true</bool>
+    <bool name="abc_btn_colored_borderless_text_material">false</bool>
+    <bool name="abc_btn_colored_text_material">true</bool>
+</resources>

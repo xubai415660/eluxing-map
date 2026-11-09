@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/elu_page" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:id="@id/rlTitles" android:orientation="horizontal" android:gravity="center_vertical" android:background="@color/elu_surface" android:layout_width="match_parent" android:layout_height="72dp" android:paddingHorizontal="8dp">
+        <ImageView android:id="@id/ivBack" android:layout_width="48dp" android:layout_height="48dp" android:padding="14dp" android:src="@drawable/elu_back" android:background="?android:attr/selectableItemBackgroundBorderless" android:contentDescription="返回"/>
+        <LinearLayout android:orientation="horizontal" android:gravity="center_vertical" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:paddingHorizontal="14dp" android:background="@drawable/elu_search_field" android:addStatesFromChildren="true">
+            <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/elu_search" android:importantForAccessibility="no"/>
+            <EditText android:id="@id/city" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:background="@null" android:paddingStart="10dp" android:paddingEnd="0dp" android:singleLine="true" android:textSize="16sp" android:fontFamily="sans-serif" android:textColor="@color/elu_text" android:textColorHint="@color/elu_secondary" android:hint="搜索地点、街道或地标" android:inputType="text" android:imeOptions="actionSearch" android:selectAllOnFocus="false"/>
+        </LinearLayout>
+        <TextView android:id="@id/clear_text" android:layout_width="52dp" android:layout_height="48dp" android:gravity="center" android:background="?android:attr/selectableItemBackgroundBorderless" android:text="清除" android:textSize="14sp" android:fontFamily="sans-serif-medium" android:textColor="@color/elu_blue"/>
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:gravity="center_vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="40dp" android:paddingHorizontal="20dp" android:paddingVertical="8dp">
+        <ProgressBar android:id="@id/ui_search_progress" style="?android:attr/progressBarStyleSmall" android:layout_width="16dp" android:layout_height="16dp" android:layout_marginEnd="8dp" android:indeterminateTint="@color/elu_blue" android:visibility="gone"/>
+        <TextView android:id="@id/ui_search_status" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:textSize="12sp" android:fontFamily="sans-serif" android:textColor="@color/elu_secondary" android:lineSpacingExtra="3dp"/>
+    </LinearLayout>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <ListView android:id="@id/sug_list" android:layout_width="match_parent" android:layout_height="match_parent" android:divider="@null" android:dividerHeight="0dp" android:paddingTop="0dp" android:paddingBottom="16dp" android:clipToPadding="false" android:listSelector="@android:color/transparent"/>
+        <LinearLayout android:id="@id/ui_search_empty" android:orientation="vertical" android:gravity="center" android:layout_gravity="center" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="32dp" android:paddingBottom="64dp">
+            <ImageView android:layout_width="88dp" android:layout_height="88dp" android:src="@drawable/elu_empty" android:importantForAccessibility="no"/>
+            <TextView android:id="@id/ui_search_empty_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="想去哪里？" android:textSize="18sp" android:fontFamily="sans-serif-medium" android:textColor="@color/elu_text"/>
+            <TextView android:id="@id/ui_search_empty_message" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:gravity="center" android:text="输入地点、街道或地标，查找真实位置" android:textSize="14sp" android:fontFamily="sans-serif" android:textColor="@color/elu_secondary" android:lineSpacingExtra="4dp"/>
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>

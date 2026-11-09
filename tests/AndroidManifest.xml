@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.ghpr.fixchecks">
+    <uses-sdk android:minSdkVersion="27" android:targetSdkVersion="29"/>
+    <application android:label="e路行修复验收"/>
+    <instrumentation android:name="com.ghpr.fixchecks.AcceptanceChecks" android:targetPackage="com.ghpr.app"/>
+</manifest>

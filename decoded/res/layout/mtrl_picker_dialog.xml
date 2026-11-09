@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="@integer/m3_sys_motion_easing_standard_accelerate" android:layout_width="wrap_content" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <include layout="@layout/mtrl_picker_header_dialog" />
+    <LinearLayout android:orientation="vertical" android:id="@id/mtrl_calendar_main_pane" android:layout_width="wrap_content" android:layout_height="match_parent">
+        <FrameLayout android:id="@id/mtrl_calendar_frame" android:paddingLeft="@dimen/mtrl_switch_thumb_unchecked_pressed" android:paddingRight="@dimen/mtrl_switch_thumb_unchecked_pressed" android:paddingBottom="@dimen/mtrl_switch_thumb_unchecked_checked" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0" android:paddingStart="@dimen/mtrl_switch_thumb_unchecked_pressed" android:paddingEnd="@dimen/mtrl_switch_thumb_unchecked_pressed" />
+        <include android:layout_width="match_parent" android:layout_height="@dimen/mtrl_switch_thumb_pressed_unchecked" layout="@layout/mtrl_picker_actions" />
+    </LinearLayout>
+</LinearLayout>

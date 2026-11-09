@@ -1,0 +1,7 @@
+{
+  "keystore": "~/keys/eluxing-release.jks",
+  "storeType": "JKS",
+  "keyAlias": "eluxing_release",
+  "storePassword": "",
+  "keyPassword": ""
+}

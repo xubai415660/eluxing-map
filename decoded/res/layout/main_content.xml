@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/elu_page">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.google.android.material.appbar.AppBarLayout android:theme="@style/AppTheme.AppBarOverlay" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@color/elu_surface" android:elevation="1dp" app:titleTextColor="@color/elu_text">
+            <androidx.appcompat.widget.Toolbar android:id="@id/toolbar" android:background="@color/elu_surface" android:layout_width="match_parent" android:layout_height="?actionBarSize" app:popupTheme="@style/AppTheme.PopupOverlay" android:elevation="1dp" app:titleTextColor="@color/elu_text" />
+        </com.google.android.material.appbar.AppBarLayout>
+        <include android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="?actionBarSize" layout="@layout/main_map" />
+        <com.google.android.material.floatingactionbutton.FloatingActionButton android:layout_gravity="start|bottom" android:id="@id/faBtnStart" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="80.0dp" android:contentDescription="@null" android:layout_marginStart="30.0dp" app:elevation="6.0dp" app:pressedTranslationZ="12.0dp" app:srcCompat="@drawable/dragStart" app:backgroundTint="@color/elu_blue" app:tint="#FFFFFF" />
+        <LinearLayout android:id="@id/search_linear" android:background="#ddffffff" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="?actionBarSize">
+            <ListView android:id="@id/search_list_view" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="10.0dp" />
+        </LinearLayout>
+        <LinearLayout android:id="@id/search_history_linear" android:background="#ddffffff" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="?actionBarSize">
+            <ListView android:id="@id/search_history_list_view" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="10.0dp" />
+        </LinearLayout>
+    </FrameLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

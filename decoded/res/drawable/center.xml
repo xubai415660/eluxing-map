@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector android:drawable="@drawable/cancel_button"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <target android:name="icon_null" android:animation="@anim/btn_radio_to_off_mtrl_ring_outer_animation" />
+    <target android:name="check_path_merged" android:animation="@anim/btn_radio_to_off_mtrl_dot_group_animation" />
+    <target android:name="box_inner_merged" android:animation="@anim/btn_checkbox_to_unchecked_icon_null_animation" />
+</animated-vector>

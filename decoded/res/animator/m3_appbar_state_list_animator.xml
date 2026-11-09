@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="true" android:state_pressed="true">
+        <set>
+            <objectAnimator android:duration="@integer/m3_sys_motion_easing_standard" android:valueTo="@dimen/mtrl_popupmenu_background_overlay" android:valueType="floatType" android:propertyName="translationZ" />
+            <objectAnimator android:duration="0" android:valueTo="@dimen/mtrl_dropdown_arrow" android:valueType="floatType" android:propertyName="elevation" />
+        </set>
+    </item>
+    <item android:state_enabled="true" android:state_hovered="true">
+        <set>
+            <objectAnimator android:duration="@integer/m3_sys_motion_easing_standard" android:valueTo="@dimen/mtrl_ic_arrow_drop_up" android:valueType="floatType" android:propertyName="translationZ" />
+            <objectAnimator android:duration="0" android:valueTo="@dimen/mtrl_dropdown_arrow" android:valueType="floatType" android:propertyName="elevation" />
+        </set>
+    </item>
+    <item android:state_focused="true" android:state_enabled="true">
+        <set>
+            <objectAnimator android:duration="@integer/m3_sys_motion_easing_standard" android:valueTo="@dimen/mtrl_ic_arrow_drop_down" android:valueType="floatType" android:propertyName="translationZ" />
+            <objectAnimator android:duration="0" android:valueTo="@dimen/mtrl_dropdown_arrow" android:valueType="floatType" android:propertyName="elevation" />
+        </set>
+    </item>
+    <item android:state_enabled="true">
+        <set>
+            <objectAnimator android:duration="@integer/m3_sys_motion_easing_standard" android:valueTo="@dimen/mtrl_switch_thumb_pressed_checked" android:valueType="floatType" android:propertyName="translationZ" android:startDelay="@integer/m3_sys_motion_easing_linear" />
+            <objectAnimator android:duration="0" android:valueTo="@dimen/mtrl_dropdown_arrow" android:valueType="floatType" android:propertyName="elevation" />
+        </set>
+    </item>
+    <item>
+        <set>
+            <objectAnimator android:duration="0" android:valueTo="@dimen/mtrl_dialog_background" android:valueType="floatType" android:propertyName="translationZ" />
+            <objectAnimator android:duration="0" android:valueTo="@dimen/mtrl_checkbox_button_unchecked_checked" android:valueType="floatType" android:propertyName="elevation" />
+        </set>
+    </item>
+</selector>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:icon="@drawable/decor_content_parent" android:title="" app:showAsAction="ifRoom" />
+    <item android:icon="@drawable/default_activity_button" android:title="" app:showAsAction="ifRoom" />
+    <item android:icon="@drawable/cos" android:id="@id/show_password_duration" android:title="" app:showAsAction="ifRoom" />
+</menu>

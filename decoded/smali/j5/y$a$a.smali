@@ -1,0 +1,90 @@
+.class final Lj5/y$a$a;
+.super Lc5/j;
+.source ""
+
+# interfaces
+.implements Lb5/l;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lj5/y$a;-><init>()V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x18
+    name = null
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Lc5/j;",
+        "Lb5/l<",
+        "Ls4/g$b;",
+        "Lj5/y;",
+        ">;"
+    }
+.end annotation
+
+.annotation runtime Lkotlin/Metadata;
+.end annotation
+
+
+# static fields
+.field public static final b:Lj5/y$a$a;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 1
+
+    new-instance v0, Lj5/y$a$a;
+
+    invoke-direct {v0}, Lj5/y$a$a;-><init>()V
+
+    sput-object v0, Lj5/y$a$a;->b:Lj5/y$a$a;
+
+    return-void
+.end method
+
+.method constructor <init>()V
+    .locals 1
+
+    const/4 v0, 0x1
+
+    invoke-direct {p0, v0}, Lc5/j;-><init>(I)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final a(Ls4/g$b;)Lj5/y;
+    .locals 1
+
+    instance-of v0, p1, Lj5/y;
+
+    if-eqz v0, :cond_0
+
+    check-cast p1, Lj5/y;
+
+    goto :goto_0
+
+    :cond_0
+    const/4 p1, 0x0
+
+    :goto_0
+    return-object p1
+.end method
+
+.method public bridge synthetic i(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 0
+
+    check-cast p1, Ls4/g$b;
+
+    invoke-virtual {p0, p1}, Lj5/y$a$a;->a(Ls4/g$b;)Lj5/y;
+
+    move-result-object p1
+
+    return-object p1
+.end method

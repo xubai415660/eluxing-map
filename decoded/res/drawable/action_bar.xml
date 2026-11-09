@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<transition
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/accessibility_custom_action_8" />
+    <item android:drawable="@drawable/accessibility_custom_action_7" />
+</transition>

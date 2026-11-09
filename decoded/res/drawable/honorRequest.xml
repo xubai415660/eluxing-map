@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape android:shape="rectangle"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="20.0dp" />
+    <solid android:color="@color/m3_comp_primary_navigation_tab_inactive_hover_state_layer_opacity" />
+</shape>

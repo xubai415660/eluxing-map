@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.ghpr.homechecks">
+    <uses-sdk android:minSdkVersion="27" android:targetSdkVersion="29"/>
+    <application android:label="e路行首页验收"/>
+    <instrumentation android:name="com.ghpr.homechecks.HomePolishChecks" android:targetPackage="com.ghpr.app"/>
+</manifest>

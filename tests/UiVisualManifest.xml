@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.ghpr.uichecks">
+    <uses-sdk android:minSdkVersion="27" android:targetSdkVersion="29"/>
+    <application android:label="e路行界面验收"/>
+    <instrumentation android:name="com.ghpr.uichecks.UiVisualChecks" android:targetPackage="com.ghpr.app"/>
+    <instrumentation android:name="com.ghpr.uichecks.GlobalPageChecks" android:targetPackage="com.ghpr.app"/>
+    <instrumentation android:name="com.ghpr.uichecks.MuMuPageChecks" android:targetPackage="com.ghpr.app"/>
+</manifest>

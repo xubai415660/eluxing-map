@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <group>
+        <item android:icon="@drawable/elu_history" android:id="@id/nav_history" android:title="@string/Base.V14.Theme.MaterialComponents.Dialog" />
+    </group>
+    <group>
+        <item android:title="@string/Base.V14.Theme.MaterialComponents.Light">
+            <menu>
+                <item android:icon="@drawable/elu_settings" android:id="@id/nav_settings" android:title="@string/Base.V14.Theme.MaterialComponents.Light" />
+                <item android:icon="@drawable/dialog_button" android:id="@id/nav_dev" android:title="@string/Base.V14.Theme.MaterialComponents" />
+            </menu>
+        </item>
+    </group>
+    <item android:title="@string/Base.V14.Theme.MaterialComponents.Dialog.Bridge">
+        <menu>
+            <item android:icon="@drawable/ic_menu_upgrade" android:id="@id/nav_update" android:title="@string/Base.V14.Theme.MaterialComponents.Light.Bridge" />
+            <item android:icon="@drawable/ic_menu_feedback" android:id="@id/nav_feedback" android:title="@string/Base.V14.Theme.MaterialComponents.Bridge" />
+            <item android:icon="@drawable/contentPanel" android:id="@id/nav_contact" android:title="@string/Base.V14.Theme.Material3.Light.SideSheetDialog" />
+        </menu>
+    </item>
+</menu>

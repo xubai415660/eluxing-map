@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:background="@color/elu_page" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:gravity="center" android:layout_gravity="center" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="96dp" android:paddingHorizontal="28dp">
+        <ImageView android:id="@id/ivLogo" android:layout_width="132dp" android:layout_height="132dp" android:src="@drawable/elu_brand_blue" android:contentDescription="e路行定位标记"/>
+        <TextView android:id="@id/tvN" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="e路行" android:textColor="@color/elu_text" android:fontFamily="sans-serif-medium" android:textSize="32sp"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="定位与地点搜索" android:textColor="@color/elu_secondary" android:fontFamily="sans-serif" android:textSize="14sp" android:letterSpacing="0.05"/>
+    </LinearLayout>
+    <LinearLayout android:id="@id/ll_et" android:visibility="gone" android:layout_width="0dp" android:layout_height="0dp"><EditText android:id="@id/etCode" android:layout_width="match_parent" android:layout_height="match_parent" android:inputType="text" android:imeOptions="actionDone"/></LinearLayout>
+    <TextView android:id="@id/toGo" android:layout_width="match_parent" android:layout_height="54dp" android:layout_gravity="bottom" android:layout_marginHorizontal="28dp" android:layout_marginBottom="36dp" android:background="@drawable/elu_primary_button" android:text="进入" android:textSize="17sp" android:fontFamily="sans-serif-medium" android:textColor="@color/elu_button_text" android:gravity="center" android:clickable="true" android:focusable="true"/>
+</FrameLayout>

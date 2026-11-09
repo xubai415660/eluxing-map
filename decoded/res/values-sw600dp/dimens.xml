@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="abc_action_bar_content_inset_material">24.0dp</dimen>
+    <dimen name="abc_action_bar_content_inset_with_nav">80.0dp</dimen>
+    <dimen name="abc_action_bar_default_height_material">64.0dp</dimen>
+    <dimen name="abc_action_bar_default_padding_end_material">8.0dp</dimen>
+    <dimen name="abc_action_bar_default_padding_start_material">8.0dp</dimen>
+    <dimen name="abc_config_prefDialogWidth">580.0dp</dimen>
+    <dimen name="abc_list_divider_mtrl_alpha">16.0dp</dimen>
+    <dimen name="abc_list_longpressed_holo">20.0dp</dimen>
+    <dimen name="btn_checkbox_checked_to_unchecked_mtrl_animation">320.0dp</dimen>
+    <dimen name="btn_radio_off_mtrl">0.0dp</dimen>
+    <dimen name="btn_radio_on_mtrl">2.0dp</dimen>
+    <dimen name="design_fab_background">24.0dp</dimen>
+    <dimen name="design_ic_visibility">576.0dp</dimen>
+    <dimen name="design_ic_visibility_off">320.0dp</dimen>
+    <dimen name="ic_arrow_back_black_24">@dimen/design_snackbar_background</dimen>
+    <dimen name="ic_call_answer_video">160.0dp</dimen>
+    <dimen name="mtrl_checkbox_button_icon_indeterminate_unchecked">64.0dp</dimen>
+    <dimen name="mtrl_toolbar_default_height">64.0dp</dimen>
+</resources>

@@ -1,0 +1,14 @@
+{
+  "apktool": {
+    "version": "3.0.3",
+    "filename": "apktool-maven.jar",
+    "url": "https://repo.maven.apache.org/maven2/org/apktool/apktool-cli/3.0.3/apktool-cli-3.0.3.jar",
+    "sha256": "29fc610eed9dd349e75d40fd5af02538e0118b08d56a61ef6f53f8256adadc9a"
+  },
+  "asm": {
+    "version": "9.10.1",
+    "filename": "asm-9.10.1.jar",
+    "url": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.10.1/asm-9.10.1.jar",
+    "sha256": "ed825d10ab1399c8c0cb669e688cf0c8c82629b4c8399b58352b68e92ca10fcb"
+  }
+}

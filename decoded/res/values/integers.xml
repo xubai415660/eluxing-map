@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <integer name="btn_checkbox_checked_mtrl_animation_interpolator_0">220</integer>
+    <integer name="btn_checkbox_checked_mtrl_animation_interpolator_1">150</integer>
+    <integer name="btn_checkbox_unchecked_mtrl_animation_interpolator_0">150</integer>
+    <integer name="btn_checkbox_unchecked_mtrl_animation_interpolator_1">150</integer>
+    <integer name="btn_radio_to_off_mtrl_animation_interpolator_0">127</integer>
+    <integer name="btn_radio_to_on_mtrl_animation_interpolator_0">150</integer>
+    <integer name="fast_out_slow_in">2</integer>
+    <integer name="m3_sys_motion_easing_emphasized">300</integer>
+    <integer name="m3_sys_motion_easing_emphasized_accelerate">320</integer>
+    <integer name="m3_sys_motion_easing_emphasized_decelerate">4</integer>
+    <integer name="m3_sys_motion_easing_linear">100</integer>
+    <integer name="m3_sys_motion_easing_standard">100</integer>
+    <integer name="m3_sys_motion_easing_standard_accelerate">1</integer>
+    <integer name="m3_sys_motion_easing_standard_decelerate">1</integer>
+    <integer name="mtrl_fast_out_linear_in">3</integer>
+    <integer name="mtrl_fast_out_slow_in">75</integer>
+    <integer name="mtrl_linear">120</integer>
+    <integer name="mtrl_linear_out_slow_in">100</integer>
+    <integer name="mtrl_tab_indicator_anim_duration_ms">250</integer>
+    <integer name="preferences_detail_pane_weight">1</integer>
+    <integer name="preferences_header_pane_weight">0</integer>
+    <integer name="show_password_duration">200</integer>
+    <integer name="status_bar_notification_info_maxnum">999</integer>
+</resources>

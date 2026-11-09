@@ -1,0 +1,10 @@
+{
+  "baidu_android_ak": "",
+  "baidu_web_ak": "",
+  "legacy_compat_token": "",
+  "signing": {
+    "credentials_file": "config/signing.local.json",
+    "expected_sha1": ""
+  },
+  "legacy_entry_code": ""
+}

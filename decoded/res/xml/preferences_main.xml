@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen app:iconSpaceReserved="false"
+  xmlns:app="http://schemas.android.com/apk/res-auto">
+    <PreferenceCategory app:iconSpaceReserved="false" app:title="@string/Base.V24.Theme.Material3.Dark.Dialog">
+        <ListPreference app:defaultValue="0" app:dialogTitle="@string/Base.V26.Theme.AppCompat" app:entries="@array/actionBarDivider" app:entryValues="@array/actionBarItemBackground" app:iconSpaceReserved="false" app:key="setting_joystick_type" app:title="@string/Base.V24.Theme.Material3.Light.Dialog" />
+        <EditTextPreference app:defaultValue="@string/Base.V7.Theme.AppCompat.Light" app:iconSpaceReserved="false" app:key="setting_walk" app:summary="@string/Base.V7.Theme.AppCompat.Light" app:title="@string/Base.V7.Theme.AppCompat.Dialog" />
+        <EditTextPreference app:defaultValue="@string/Base.V28.Theme.AppCompat.Light" app:iconSpaceReserved="false" app:key="setting_run" app:summary="@string/Base.V28.Theme.AppCompat.Light" app:title="@string/Base.V28.Theme.AppCompat" />
+        <EditTextPreference app:defaultValue="@string/Base.V22.Theme.AppCompat.Light" app:iconSpaceReserved="false" app:key="setting_bike" app:summary="@string/Base.V22.Theme.AppCompat.Light" app:title="@string/Base.V22.Theme.AppCompat" />
+    </PreferenceCategory>
+    <PreferenceCategory app:iconSpaceReserved="false" app:title="@string/Base.V24.Theme.Material3.Dark">
+        <SwitchPreferenceCompat app:defaultValue="false" app:iconSpaceReserved="false" app:key="setting_log_off" app:title="@string/Base.V26.Theme.AppCompat.Light" />
+        <EditTextPreference app:defaultValue="@string/Base.Theme.AppCompat.Light.DarkActionBar" app:iconSpaceReserved="false" app:key="setting_pos_history" app:summary="@string/Base.Theme.AppCompat.Light.DarkActionBar" app:title="@string/Base.V26.Widget.AppCompat.Toolbar" />
+    </PreferenceCategory>
+    <PreferenceCategory app:iconSpaceReserved="false" app:title="@string/Base.V23.Theme.AppCompat.Light">
+        <Preference app:iconSpaceReserved="false" app:key="setting_version" app:title="@string/Base.V7.Theme.AppCompat" />
+        <Preference app:defaultValue="@string/Base.TextAppearance.AppCompat.Inverse" app:iconSpaceReserved="false" app:key="setting_author" app:summary="@string/Base.TextAppearance.AppCompat.Inverse" app:title="@string/Base.V21.ThemeOverlay.MaterialComponents.BottomSheetDialog" />
+    </PreferenceCategory>
+    <PreferenceCategory app:iconSpaceReserved="false" app:isPreferenceVisible="false" app:title="@string/Base.V24.Theme.Material3.Light">
+        <Preference app:iconSpaceReserved="false" app:key="setting_startup_num" />
+        <Preference app:iconSpaceReserved="false" app:key="setting_reg_code" />
+    </PreferenceCategory>
+</PreferenceScreen>

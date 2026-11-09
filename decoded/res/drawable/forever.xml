@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple android:color="@color/abc_dialog_fixed_height_major"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/mask">
+        <inset android:insetLeft="@dimen/abc_list_selector_holo_light" android:insetRight="@dimen/abc_list_selector_holo_light" android:insetTop="@dimen/abc_menu_hardkey_panel_mtrl_mult" android:insetBottom="@dimen/abc_menu_hardkey_panel_mtrl_mult">
+            <shape android:shape="rectangle">
+                <corners android:radius="@dimen/abc_ratingbar_material" />
+                <solid android:color="@android:color/white" />
+                <padding android:left="@dimen/abc_popup_background_mtrl_mult" android:top="@dimen/abc_ratingbar_indicator_material" android:right="@dimen/abc_popup_background_mtrl_mult" android:bottom="@dimen/abc_ratingbar_indicator_material" />
+            </shape>
+        </inset>
+    </item>
+</ripple>

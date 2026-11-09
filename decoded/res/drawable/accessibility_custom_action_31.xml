@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true" android:state_enabled="false" android:state_pressed="true" android:drawable="@drawable/action_bar_root" />
+    <item android:state_focused="true" android:state_enabled="false" android:drawable="@drawable/action_bar_root" />
+    <item android:state_focused="true" android:state_pressed="true" android:drawable="@drawable/action_bar_activity_content" />
+    <item android:state_focused="false" android:state_pressed="true" android:drawable="@drawable/action_bar_activity_content" />
+    <item android:state_focused="true" android:drawable="@drawable/accessibility_custom_action_6" />
+    <item android:drawable="@android:color/transparent" />
+</selector>

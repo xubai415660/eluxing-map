@@ -1,0 +1,2 @@
+# HTML entity values intentionally contain whitespace; preserve the vendor resource verbatim.
+decoded/unknown/org/commonmark/internal/util/entities.properties -whitespace

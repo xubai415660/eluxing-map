@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="mtrl_switch_thumb_unchecked_checked">0.0dp</dimen>
+    <dimen name="mtrl_switch_track">22.0dp</dimen>
+    <dimen name="mtrl_switch_track_decoration">48.0dp</dimen>
+    <dimen name="notification_bg">48.0dp</dimen>
+    <dimen name="test_level_drawable">168.0dp</dimen>
+    <dimen name="tooltip_frame_light">0.0dp</dimen>
+</resources>
