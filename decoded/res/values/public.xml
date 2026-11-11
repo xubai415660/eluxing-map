@@ -3811,4 +3811,6 @@
     <public type="drawable" name="elu_home_reference_art" id="0x7f0800ee" />
     <public type="dimen" name="elu_home_hero_padding" id="0x7f070173" />
     <public type="mipmap" name="elu_launcher_reference" id="0x7f0e0003" />
+    <public type="id" name="ui_home_location_indicator" id="0x7f09024f" />
+    <public type="drawable" name="elu_home_location_indicator" id="0x7f0800ef" />
 </resources>

@@ -1,6 +1,7 @@
 package com.zcshou.gogogo.ui;
 
 import android.app.Activity;
+import android.app.ActivityManager;
 import android.app.Dialog;
 import android.os.Build;
 import android.text.*;
@@ -35,6 +36,21 @@ public final class UiPresentation {
         HomeReferenceInsets.apply(activity);
         View history = activity.findViewById(R.id.ui_history_all);
         if (history != null) history.setOnClickListener(v -> showHistory(activity));
+    }
+
+    /** 只呈现原定位启停状态；隐藏首页指示点不改变全局定位服务。 */
+    public static void homeLocation(Activity activity, boolean enabled) {
+        View indicator = activity.findViewById(R.id.ui_home_location_indicator);
+        if (indicator != null) indicator.setVisibility(enabled ? View.VISIBLE : View.GONE);
+    }
+
+    /** 重建首页只查询本应用已启动的服务，不缓存开关，也不重新启动定位。 */
+    public static boolean homeLocationRunning(Activity activity) {
+        ActivityManager manager = (ActivityManager) activity.getSystemService(Activity.ACTIVITY_SERVICE);
+        for (ActivityManager.RunningServiceInfo service : manager.getRunningServices(Integer.MAX_VALUE)) {
+            if (service.started && "com.zcshou.service.ServiceGo".equals(service.service.getClassName())) return true;
+        }
+        return false;
     }
     public static void brand(Activity activity) { window(activity, false, R.color.elu_page); }
     public static void light(Activity activity) { window(activity, false, R.color.elu_surface); }

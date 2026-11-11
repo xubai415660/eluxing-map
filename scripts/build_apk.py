@@ -167,7 +167,7 @@ def main():
         aligned = generated / 'aligned.apk'
         run('apktool', ['java', '-jar', tools['apktool'], 'b', workspace, '-p', 'tools/framework', '-o', unsigned])
         run('zipalign', [commands['zipalign'], '-P', '16', '-f', '4', unsigned, aligned])
-        final = output / 'eluxing-5.2-home-polish-release.apk'
+        final = output / 'eluxing-5.3-arm64-v8a.apk'
         run('sign', [commands['apksigner'], 'sign', '--ks', keystore, '--ks-type', credentials.get('storeType', 'JKS'),
             '--ks-key-alias', credentials['keyAlias'], '--ks-pass', 'env:ELUXING_BUILD_STORE_PASS',
             '--key-pass', 'env:ELUXING_BUILD_KEY_PASS', '--v1-signing-enabled', 'true', '--v2-signing-enabled', 'true',

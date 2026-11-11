@@ -1510,6 +1510,8 @@
 
     iput-boolean v2, p0, Lcom/zcshou/gogogo/HomeActivity;->z:Z
 
+    invoke-static {p0, v2}, Lcom/zcshou/gogogo/ui/UiPresentation;->homeLocation(Landroid/app/Activity;Z)V
+
     return-void
 .end method
 
@@ -1531,6 +1533,8 @@
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/zcshou/gogogo/HomeActivity;->z:Z
+
+    invoke-static {p0, v0}, Lcom/zcshou/gogogo/ui/UiPresentation;->homeLocation(Landroid/app/Activity;Z)V
 
     return-void
 .end method
@@ -1805,9 +1809,11 @@
 .end method
 
 .method protected onCreate(Landroid/os/Bundle;)V
-    .locals 2
+    .locals 3
 
     invoke-super {p0, p1}, Landroidx/fragment/app/e;->onCreate(Landroid/os/Bundle;)V
+
+    move-object v2, p1
 
     sget p1, Landroid/os/Build$VERSION;->SDK_INT:I
 
@@ -1875,8 +1881,49 @@
 
     iput-object p1, p0, Lcom/zcshou/gogogo/HomeActivity;->y:Landroid/content/ServiceConnection;
 
+    # 选点沿用现有 Parcelable；全局启停状态从真实服务恢复，不信任旧页面快照。
+    if-eqz v2, :location_selection_restored
+
+    const-string p1, "home_selected_location"
+
+    invoke-virtual {v2, p1}, Landroid/os/Bundle;->getParcelable(Ljava/lang/String;)Landroid/os/Parcelable;
+
+    move-result-object p1
+
+    check-cast p1, Le4/a;
+
+    iput-object p1, p0, Lcom/zcshou/gogogo/HomeActivity;->L:Le4/a;
+
+    :location_selection_restored
     invoke-direct {p0}, Lcom/zcshou/gogogo/HomeActivity;->c0()V
 
+    invoke-static {p0}, Lcom/zcshou/gogogo/ui/UiPresentation;->homeLocationRunning(Landroid/app/Activity;)Z
+
+    move-result v0
+
+    if-eqz v0, :location_service_restored
+
+    new-instance p1, Landroid/content/Intent;
+
+    const-class v0, Lcom/zcshou/service/ServiceGo;
+
+    invoke-direct {p1, p0, v0}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+
+    iget-object v0, p0, Lcom/zcshou/gogogo/HomeActivity;->y:Landroid/content/ServiceConnection;
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p0, p1, v0, v1}, Landroid/app/Activity;->bindService(Landroid/content/Intent;Landroid/content/ServiceConnection;I)Z
+
+    move-result v0
+
+    iput-boolean v0, p0, Lcom/zcshou/gogogo/HomeActivity;->z:Z
+
+    iget-object p1, p0, Lcom/zcshou/gogogo/HomeActivity;->K:Lcom/zcshou/widgets/SwitchButton;
+
+    invoke-virtual {p1, v0}, Lcom/zcshou/widgets/SwitchButton;->setChecked(Z)V
+
+    :location_service_restored
     sget-object p1, La4/a;->n:Ljava/lang/String;
 
     const/4 v0, 0x0
@@ -1894,6 +1941,45 @@
     return-void
 .end method
 
+.method protected onSaveInstanceState(Landroid/os/Bundle;)V
+    .locals 2
+
+    const-string v0, "home_selected_location"
+
+    iget-object v1, p0, Lcom/zcshou/gogogo/HomeActivity;->L:Le4/a;
+
+    invoke-virtual {p1, v0, v1}, Landroid/os/Bundle;->putParcelable(Ljava/lang/String;Landroid/os/Parcelable;)V
+
+    invoke-super {p0, p1}, Landroidx/fragment/app/e;->onSaveInstanceState(Landroid/os/Bundle;)V
+
+    return-void
+.end method
+
+# 返回首页时读取原启停状态，离开首页只隐藏指示点，不启停定位服务。
+.method protected onResume()V
+    .locals 1
+
+    invoke-super {p0}, Landroidx/fragment/app/e;->onResume()V
+
+    iget-boolean v0, p0, Lcom/zcshou/gogogo/HomeActivity;->z:Z
+
+    invoke-static {p0, v0}, Lcom/zcshou/gogogo/ui/UiPresentation;->homeLocation(Landroid/app/Activity;Z)V
+
+    return-void
+.end method
+
+.method protected onPause()V
+    .locals 1
+
+    const/4 v0, 0x0
+
+    invoke-static {p0, v0}, Lcom/zcshou/gogogo/ui/UiPresentation;->homeLocation(Landroid/app/Activity;Z)V
+
+    invoke-super {p0}, Landroidx/fragment/app/e;->onPause()V
+
+    return-void
+.end method
+
 .method protected onDestroy()V
     .locals 2
 
@@ -1906,6 +1992,13 @@
     iget-object v0, p0, Lcom/zcshou/gogogo/HomeActivity;->y:Landroid/content/ServiceConnection;
 
     invoke-virtual {p0, v0}, Landroid/app/Activity;->unbindService(Landroid/content/ServiceConnection;)V
+
+    # 系统回收或重建页面只解除绑定；用户主动退出时保留原有停止行为。
+    invoke-virtual {p0}, Landroid/app/Activity;->isFinishing()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
 
     new-instance v0, Landroid/content/Intent;
 

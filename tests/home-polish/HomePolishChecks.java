@@ -69,6 +69,7 @@ public final class HomePolishChecks extends Instrumentation {
         }
         check("real_baidu_poi_search", places!=null && !places.isEmpty());
         result.putString("searched_place", String.valueOf(places.get(0).getClass().getField("e").get(places.get(0))));
+        phase("search");
         runOnMainSync(() -> {
             ListView results = (ListView) search.findViewById(R.id.sug_list);
             results.performItemClick(results.getChildAt(0),0,results.getAdapter().getItemId(0));
@@ -90,6 +91,91 @@ public final class HomePolishChecks extends Instrumentation {
             view.dispatchTouchEvent(MotionEvent.obtain(now, now + 50, MotionEvent.ACTION_UP, x, y, 0));
         });
         waitForIdleSync(); SystemClock.sleep(400);
+    }
+    private void checkLocationState(Activity home, boolean enabled, String name) throws Exception {
+        check(name + "_original_state", ((Boolean) field(home, "z")) == enabled
+                && ((Checkable) home.findViewById(R.id.scb)).isChecked() == enabled);
+        check(name + "_indicator", home.findViewById(R.id.ui_home_location_indicator).getVisibility()
+                == (enabled ? View.VISIBLE : View.GONE));
+    }
+    private void checkLocationPages(Activity home, View toggle) throws Exception {
+        boolean original = ((Checkable) toggle).isChecked();
+        if (!original) tap(toggle);
+        checkLocationState(home, true, "location_on");
+        Object service = field(field(home, "M"), "a");
+        check("location_on_real_service", !((Boolean) field(service, "h"))
+                && ((HandlerThread) field(service, "f")).isAlive());
+        View floating = (View) field(field(service, "j"), "f");
+        check("location_no_white_overlay", floating.getParent() == null);
+        runOnMainSync(() -> home.sendBroadcast(new Intent("ShowJoyStick").setPackage("com.ghpr.app")));
+        waitForIdleSync();
+        check("location_show_action_does_not_restore_white_overlay", floating.getParent() == null);
+        View dot = home.findViewById(R.id.ui_home_location_indicator);
+        View heading = home.findViewById(R.id.top);
+        float density = home.getResources().getDisplayMetrics().density;
+        check("indicator_reference_size", dot.getWidth() == Math.round(28 * density)
+                && dot.getHeight() == Math.round(28 * density));
+        check("indicator_reference_position", dot.getTop() + dot.getHeight()/2 == heading.getTop() + heading.getHeight()/2
+                && ((View) dot.getParent()).getWidth() - dot.getRight() == Math.round(24 * density));
+        phase("location-on");
+        ActivityMonitor maps = addMonitor("com.zcshou.gogogo.MapActivity", null, false);
+        runOnMainSync(() -> home.startActivityForResult(new Intent().setClassName("com.ghpr.app", "com.zcshou.gogogo.MapActivity"), 1001));
+        Activity map = waitForMonitorWithTimeout(maps, 7000); check("location_page_opens", map != null);
+        waitForIdleSync(); SystemClock.sleep(500);
+        check("location_map_has_no_indicator", map.findViewById(R.id.ui_home_location_indicator) == null);
+        check("location_home_indicator_hidden_while_away", dot.getVisibility() == View.GONE);
+        check("location_service_continues_on_map", !((Boolean) field(service, "h"))
+                && ((HandlerThread) field(service, "f")).isAlive());
+        phase("location-map");
+        ActivityMonitor searches = addMonitor("com.zcshou.gogogo.SelectaddressActivity", null, false);
+        runOnMainSync(() -> map.findViewById(R.id.selelayout).performClick());
+        Activity search = waitForMonitorWithTimeout(searches, 7000); check("location_search_opens", search != null);
+        waitForIdleSync();
+        check("location_search_has_no_indicator", search.findViewById(R.id.ui_home_location_indicator) == null);
+        check("location_service_continues_on_search", !((Boolean) field(service, "h")));
+        runOnMainSync(() -> search.finish()); waitForIdleSync(); SystemClock.sleep(400);
+        runOnMainSync(() -> map.finish()); waitForIdleSync(); SystemClock.sleep(600);
+        checkLocationState(home, true, "location_return");
+        check("location_return_same_service", field(field(home, "M"), "a") == service
+                && !((Boolean) field(service, "h")));
+        check("location_return_no_white_overlay", floating.getParent() == null);
+        phase("location-return");
+        tap(toggle); checkLocationState(home, false, "location_off");
+        check("location_off_stops_original_service", (Boolean) field(service, "h"));
+        phase("location-off");
+        ActivityMonitor offMaps = addMonitor("com.zcshou.gogogo.MapActivity", null, false);
+        runOnMainSync(() -> home.startActivityForResult(new Intent().setClassName("com.ghpr.app", "com.zcshou.gogogo.MapActivity"), 1001));
+        Activity offMap = waitForMonitorWithTimeout(offMaps, 7000); check("location_off_page_opens", offMap != null);
+        waitForIdleSync(); SystemClock.sleep(400);
+        runOnMainSync(() -> offMap.finish()); waitForIdleSync(); SystemClock.sleep(600);
+        checkLocationState(home, false, "location_off_return");
+        if (original) tap(toggle);
+        checkLocationState(home, original, "location_original_restored");
+    }
+    private Activity checkRecreatedHome(Activity home) throws Exception {
+        View toggle = home.findViewById(R.id.scb);
+        boolean original = ((Checkable) toggle).isChecked();
+        if (!original) tap(toggle);
+        Object service = field(field(home, "M"), "a");
+        ActivityMonitor homes = addMonitor("com.zcshou.gogogo.HomeActivity", null, false);
+        runOnMainSync(() -> home.recreate());
+        Activity recreated = waitForMonitorWithTimeout(homes, 7000);
+        check("location_home_recreated", recreated != null && recreated != home);
+        // 重建回调早于窗口恢复焦点，等待真正返回前台后再核对首页专属指示点。
+        boolean[] focused = {false};
+        for (int i=0; i<70 && !focused[0]; i++) {
+            waitForIdleSync();
+            runOnMainSync(() -> focused[0] = recreated.hasWindowFocus());
+            if (!focused[0]) SystemClock.sleep(100);
+        }
+        check("location_recreated_home_in_foreground", focused[0]);
+        check("location_service_survives_home_recreation", !((Boolean) field(service, "h")));
+        checkLocationState(recreated, true, "location_recreated_home");
+        check("location_recreation_reuses_service", field(field(recreated, "M"), "a") == service);
+        phase("location-recreated");
+        if (!original) tap(recreated.findViewById(R.id.scb));
+        checkLocationState(recreated, original, "location_recreated_original_restored");
+        return recreated;
     }
     @Override public void onCreate(Bundle args) {
         mode = args == null ? "standard" : args.getString("mode", "standard"); super.onCreate(args); start();
@@ -144,12 +230,15 @@ public final class HomePolishChecks extends Instrumentation {
             phase("before-switch");
             tap(toggle); check("switch_original_touch_callback", switchState.isChecked()!=initial);
             tap(toggle); check("switch_state_restored", switchState.isChecked()==initial);
+            checkLocationPages(home, toggle);
+            // 原地图入口可能打开系统权限页；在触发该流程前验证首页前台重建。
+            Activity currentHome = checkRecreatedHome(home);
             phase("home");
             ActivityMonitor mapMonitor = addMonitor("com.zcshou.gogogo.MapActivity", null, false);
-            runOnMainSync(() -> home.findViewById(R.id.clPosition).performClick());
+            runOnMainSync(() -> currentHome.findViewById(R.id.clPosition).performClick());
             Activity map = waitForMonitorWithTimeout(mapMonitor, 7000);
             if (map==null && visibleText("忽略")) {
-                runOnMainSync(() -> home.findViewById(R.id.clPosition).performClick());
+                runOnMainSync(() -> currentHome.findViewById(R.id.clPosition).performClick());
                 map = waitForMonitorWithTimeout(mapMonitor, 7000);
             }
             if (map==null) {
@@ -161,7 +250,7 @@ public final class HomePolishChecks extends Instrumentation {
             waitForIdleSync(); phase("map-route");
             final Activity openedMap = map;
             runOnMainSync(() -> openedMap.finish()); waitForIdleSync();
-            check("map_return_preserves_history", list.getCount()==originalCount);
+            check("map_return_preserves_history", ((ListView) currentHome.findViewById(R.id.record_list_view)).getCount()==originalCount);
             phase("final-home");
             result.putString("environment", "Android ARM64 emulator; real POI history; no fake places; no history deletion");
             finish(Activity.RESULT_OK, result);

@@ -42,8 +42,8 @@ python3 build.py
 输出：
 
 ```text
-dist/eluxing-5.2-home-polish-release.apk
-dist/eluxing-5.2-home-polish-release.apk.sha256
+dist/eluxing-5.3-arm64-v8a.apk
+dist/eluxing-5.3-arm64-v8a.apk.sha256
 ```
 
 本地配置只注入 `.build/` 中的临时副本，仓库文件仍保留占位符。编译缓存、工具下载、报告日志、私有配置和安装包均由 Git 排除。
@@ -54,7 +54,7 @@ dist/eluxing-5.2-home-polish-release.apk.sha256
 
 ```bash
 adb devices
-adb -s DEVICE_SERIAL install -r dist/eluxing-5.2-home-polish-release.apk
+adb -s DEVICE_SERIAL install -r dist/eluxing-5.3-arm64-v8a.apk
 ```
 
 首页验收工具独立于应用：

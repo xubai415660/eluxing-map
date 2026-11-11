@@ -1,5 +1,5 @@
 version: 3.0.3
-apkFileName: e路行_5.2.apk
+apkFileName: e路行_5.3.apk
 usesFramework:
   ids:
   - 1
@@ -7,8 +7,8 @@ sdkInfo:
   minSdkVersion: 27
   targetSdkVersion: 29
 versionInfo:
-  versionCode: 512
-  versionName: 5.2
+  versionCode: 513
+  versionName: 5.3
 resourcesInfo:
   packageId: 127
 doNotCompress:
